@@ -1,0 +1,2527 @@
+<html lang="es">
+
+<head>
+
+
+    <link rel="icon" href="logo_icono.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Innovación — Educando el Futuro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* =============================================
+   ROOT & RESET
+============================================= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Paleta: azul + negro */
+            --navy: #02040a; /* casi negro */
+            --navy-mid: #071033; /* azul muy oscuro */
+            --blue: #0B63D5; /* azul principal */
+            --blue-light: #4DA3FF; /* azul claro para acentos */
+            --sky: #EAF6FF; /* fondo muy tenue */
+            /* reutilizamos nombres existentes para minimizar cambios en el CSS */
+            --orange: #0B63D5; /* antes naranja, ahora azul para botones */
+            --orange-dark: #084AA8;
+            --orange-glow: rgba(11, 99, 213, 0.12);
+            --gold: #4DA3FF; /* acento claro */
+            --white: #FFFFFF;
+            --off-white: #F4F8FF;
+            --gray-light: #E6F0FB;
+            --gray: #AAB8D6;
+            --text: #0B1730; /* texto oscuro con matiz azul */
+            --text-mid: #2E4266;
+            --text-muted: #6F89AA;
+            --green: #1A7A4A; /* se mantiene por compatibilidad */
+            --green-light: #23A864;
+            --error: #D63030;
+            --border: #E1E9F8;
+            --radius: 10px;
+            --radius-lg: 18px;
+            --radius-xl: 28px;
+            --shadow-sm: 0 2px 12px rgba(3, 9, 24, 0.12);
+            --shadow-md: 0 8px 32px rgba(3, 9, 24, 0.16);
+            --shadow-lg: 0 20px 60px rgba(3, 9, 24, 0.2);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* =============================================
+   NAVIGATION
+============================================= */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--navy);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-mark {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-mark i {
+            color: #fff;
+            font-size: 17px;
+        }
+
+        .nav-brand-text {
+            line-height: 1.2;
+        }
+
+        .nav-brand-name {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+        }
+
+        .nav-brand-sub {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.55);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: var(--orange) !important;
+            color: #fff !important;
+            padding: 9px 22px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            transition: background var(--transition) !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-dark) !important;
+        }
+
+        @media (max-width: 760px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* =============================================
+   HERO
+============================================= */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1498079022511-d15614cb1c02?w=1600&q=85&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            transform: scale(1.04);
+            animation: slowZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1.04);
+            }
+
+            to {
+                transform: scale(1.0);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg,
+                    rgba(10, 34, 64, 0.88) 0%,
+                    rgba(10, 34, 64, 0.75) 45%,
+                    rgba(10, 34, 64, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 60px 40px 80px;
+            animation: heroIn 1s ease both;
+        }
+
+        @keyframes heroIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .hero-content {
+                padding: 40px 24px 60px;
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 99, 26, 0.9);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 4px;
+            margin-bottom: 28px;
+        }
+
+        .hero-eyebrow i {
+            font-size: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(36px, 5.5vw, 66px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.08;
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 520px;
+            margin-bottom: 40px;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+    
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--orange);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 15px 32px;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 6px 24px rgba(11, 99, 213, 0.36);
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(11, 99, 213, 0.5);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* HERO SCROLL INDICATOR */
+        .scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounceDown 2s ease infinite;
+        }
+
+        @keyframes bounceDown {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+
+        .scroll-hint i {
+            font-size: 18px;
+        }
+
+        /* =============================================
+   IMPACT TICKER
+============================================= */
+        .ticker-bar {
+            background: var(--navy);
+            padding: 18px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 0;
+            animation: tickerScroll 30s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes tickerScroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 48px;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            font-weight: 500;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .ticker-num {
+            font-family: 'Merriweather', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .ticker-item i {
+            color: var(--orange);
+            font-size: 16px;
+        }
+
+        /* =============================================
+   SECTION STYLES
+============================================= */
+        section {
+            padding: 96px 40px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--orange);
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.15;
+            letter-spacing: -0.3px;
+            margin-bottom: 20px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--blue);
+        }
+
+        .section-body {
+            font-size: 17px;
+            color: var(--text-mid);
+            line-height: 1.8;
+            max-width: 640px;
+        }
+
+        @media (max-width: 760px) {
+            section {
+                padding: 60px 24px;
+            }
+        }
+
+        /* =============================================
+   CRISIS SECTION
+============================================= */
+        .crisis-section {
+            background: var(--navy);
+            padding: 96px 40px;
+        }
+
+        .crisis-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .crisis-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .crisis-text .section-eyebrow {
+            color: var(--gold);
+        }
+
+        .crisis-text .section-title {
+            color: #fff;
+        }
+
+        .crisis-text .section-body {
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 100%;
+        }
+
+        .crisis-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .crisis-stat-row {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--orange);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: background var(--transition);
+        }
+
+        .crisis-stat-row:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .cs-num {
+            font-family: 'Merriweather', serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .cs-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* =============================================
+   PHOTO STORY SECTION
+============================================= */
+        .story-section {
+            background: var(--off-white);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 56px;
+        }
+
+        @media (max-width: 860px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .story-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .story-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .story-img-wrap {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .story-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-card:hover .story-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .story-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .story-body {
+            padding: 28px;
+        }
+
+        .story-body h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        .story-body p {
+            font-size: 15px;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .story-link {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap var(--transition);
+        }
+
+        .story-link:hover {
+            gap: 10px;
+        }
+
+        /* =============================================
+   HOW IT WORKS
+============================================= */
+        .how-section {
+            background: var(--white);
+        }
+
+        .steps-wrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .steps-wrap::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: calc(12.5% + 24px);
+            width: calc(75% - 48px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--orange), var(--blue));
+            z-index: 0;
+        }
+
+        @media (max-width: 860px) {
+            .steps-wrap {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps-wrap::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .steps-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 88px;
+            height: 88px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gold);
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 20px rgba(10, 34, 64, 0.2);
+            transition: transform var(--transition);
+        }
+
+        .step:hover .step-num {
+            transform: scale(1.08);
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .step-icon i {
+            color: var(--orange);
+            font-size: 22px;
+        }
+
+        .step h4 {
+            font-family: 'Merriweather', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* =============================================
+   IMPACT IMAGES GRID
+============================================= */
+        .impact-grid-section {
+            background: var(--sky);
+            padding: 80px 40px;
+        }
+
+        .impact-mosaic {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 260px 260px;
+            gap: 12px;
+            margin-top: 48px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        @media (max-width: 760px) {
+            .impact-mosaic {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 200px 200px 200px;
+            }
+        }
+
+        .mosaic-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mosaic-item:first-child {
+            grid-row: 1 / 3;
+        }
+
+        @media (max-width: 760px) {
+            .mosaic-item:first-child {
+                grid-row: auto;
+            }
+        }
+
+        .mosaic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .mosaic-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .mosaic-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 34, 64, 0.85));
+            padding: 32px 20px 16px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .mosaic-item:hover .mosaic-caption {
+            opacity: 1;
+        }
+
+        /* =============================================
+   TESTIMONIAL
+============================================= */
+        .testimonial-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-section::before {
+            content: '"';
+            position: absolute;
+            top: -40px;
+            left: 40px;
+            font-family: 'Merriweather', serif;
+            font-size: 320px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.04);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 28px;
+            margin-top: 56px;
+        }
+
+        @media (max-width: 860px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            transition: background var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tc-quote {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .tc-person {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tc-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--orange);
+        }
+
+        .tc-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+            display: block;
+        }
+
+        .tc-role {
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        /* =============================================
+   DONATION SECTION
+============================================= */
+        .donate-section {
+            background: var(--off-white);
+            padding: 100px 40px;
+        }
+
+        .donate-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .donate-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+
+        /* LEFT PANEL */
+        .donate-left .section-title {
+            margin-bottom: 16px;
+        }
+
+        .donate-left .section-body {
+            margin-bottom: 36px;
+        }
+
+        .impact-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .ib {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition), transform var(--transition);
+        }
+
+        .ib:hover {
+            box-shadow: var(--shadow-sm);
+            transform: translateX(4px);
+        }
+
+        .ib-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--sky);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ib-icon i {
+            color: var(--blue);
+            font-size: 16px;
+        }
+
+        .ib-text h5 {
+            font-family: 'Merriweather', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .ib-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .trust-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .trust-badge i {
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        /* RIGHT PANEL — FORM CARD */
+        .donate-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(10, 34, 64, 0.07);
+        }
+
+        .donate-card-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dch-title {
+            font-family: 'Merriweather', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+
+        .donate-card-body {
+            padding: 32px;
+        }
+
+        /* AMOUNT GRID */
+        .amt-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 500px) {
+            .amt-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .amt-pill {
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--off-white);
+            position: relative;
+        }
+
+        .amt-pill::after {
+            content: attr(data-popular);
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--orange);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .amt-pill:not([data-popular])::after {
+            display: none;
+        }
+
+        .amt-pill:hover {
+            border-color: var(--blue);
+            background: var(--sky);
+            transform: translateY(-2px);
+        }
+
+        .amt-pill.active {
+            border-color: var(--navy);
+            background: var(--navy);
+        }
+
+        .amt-pill-val {
+            font-family: 'Merriweather', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .amt-pill.active .amt-pill-val {
+            color: #fff;
+        }
+
+        .amt-pill-sub {
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .amt-pill.active .amt-pill-sub {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* CUSTOM AMOUNT */
+        .custom-row {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 24px;
+            transition: border-color var(--transition);
+            background: var(--off-white);
+        }
+
+        .custom-row:focus-within {
+            border-color: var(--navy);
+            background: var(--white);
+        }
+
+        .cr-prefix {
+            padding: 0 14px;
+            font-family: 'Merriweather', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--blue);
+            border-right: 1px solid var(--border);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        #customAmt {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            padding: 0 14px;
+            font-size: 16px;
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--text);
+            height: 50px;
+        }
+
+        #customAmt::placeholder {
+            color: var(--gray);
+        }
+
+        /* DIVIDER */
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0 20px;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .form-divider span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        /* FORM FIELDS */
+        .fg {
+            margin-bottom: 14px;
+        }
+
+        .fg label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .fw {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .fi {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 2;
+            transition: color var(--transition);
+            width: 16px;
+            text-align: center;
+        }
+
+        .vi {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .fg input {
+            width: 100%;
+            padding: 12px 40px 12px 38px;
+            background: var(--off-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .fg input:focus {
+            border-color: var(--blue);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(27, 95, 168, 0.1);
+        }
+
+        .fg input:focus~.fi,
+        .fw:focus-within .fi {
+            color: var(--blue);
+        }
+
+        .fg input.is-ok {
+            border-color: var(--green);
+        }
+
+        .fg input.is-bad {
+            border-color: var(--error);
+            background: #fff5f5;
+        }
+
+        .fg .emsg {
+            font-size: 11px;
+            color: var(--error);
+            margin-top: 4px;
+            min-height: 15px;
+        }
+
+        /* card detect icon lives absolute-left of the number input */
+        #detectIcon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            z-index: 3;
+            pointer-events: none;
+            width: 22px;
+            text-align: center;
+            transition: color 0.2s;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 420px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CARD TYPE BADGE */
+        #cardTypeLine {
+            text-align: center;
+            min-height: 26px;
+            margin-bottom: 10px;
+        }
+
+        .ctb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ctb.visa {
+            background: #1a1f71;
+            color: #fff;
+        }
+
+        .ctb.mastercard {
+            background: #eb5a23;
+            color: #fff;
+        }
+
+        .ctb.amex {
+            background: #2e77bb;
+            color: #fff;
+        }
+
+        .ctb.discover {
+            background: #ff6000;
+            color: #fff;
+        }
+
+        .ctb.diners {
+            background: #004b87;
+            color: #fff;
+        }
+
+        .ctb.jcb {
+            background: #00447c;
+            color: #fff;
+        }
+
+        .ctb.other {
+            background: #3D4860;
+            color: #fff;
+        }
+
+        /* SUBMIT */
+        .btn-donate {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 6px 24px rgba(11, 99, 213, 0.36);
+            margin-top: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-donate:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(11, 99, 213, 0.5);
+        }
+
+        .btn-donate:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .spin {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: sp 0.65s linear infinite;
+            display: none;
+        }
+
+        @keyframes sp {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .form-secure-note {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .form-secure-note i {
+            color: var(--green);
+        }
+
+        /* =============================================
+   FOOTER
+============================================= */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 60px 40px 36px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 760px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        .footer-brand-name {
+            font-family: 'Merriweather', serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .footer-tagline {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+
+        .footer-col h5 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color var(--transition);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .social-links a i {
+            width: 28px;
+            text-align: center;
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: table;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* =============================================
+   TOAST
+============================================= */
+        .toast {
+            position: fixed;
+            top: 88px;
+            right: 24px;
+            max-width: 360px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            box-shadow: 0 12px 48px rgba(10, 34, 64, 0.2);
+            border-left: 5px solid var(--green);
+            transform: translateX(calc(100% + 40px));
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.t-error {
+            border-left-color: var(--error);
+        }
+
+        .toast-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .toast-head i {
+            font-size: 16px;
+            color: var(--green);
+        }
+
+        .toast.t-error .toast-head i {
+            color: var(--error);
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .toast-msg {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* =============================================
+   ANIMATIONS — FADE IN ON SCROLL
+============================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="toast t-error" id="toast">
+        <div class="toast-head">
+            <i class="fas fa-times-circle" id="toastIcon"></i>
+            <span class="toast-title" id="toastTitle">Campos incompletos</span>
+        </div>
+        <div class="toast-msg" id="toastMsg">Por favor completa y verifica todos los campos correctamente.</div>
+    </div>
+
+
+    <nav>
+        <a href="#" class="nav-brand">
+            <div class="nav-logo-mark"><i class="fas fa-graduation-cap"></i></div>
+            <div class="nav-brand-text">
+                <span class="nav-brand-name">Colegio Innovación</span>
+                <span class="nav-brand-sub">Educando el futuro</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#mision">Nuestra Misión</a></li>
+            <li><a href="#programas">Programas</a></li>
+            <li><a href="#galeria">Enfoque</a></li>
+            <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+        </ul>
+    </nav>
+
+
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow"><i class="fas fa-school"></i> Colegio Innovación · Educación que inspira</div>
+            <h1>Formando mentes<br>que <em>inspiran</em> el futuro</h1>
+            <p class="hero-desc">Un colegio que despierta curiosidad, creatividad y confianza para que cada estudiante descubra su mejor versión.</p>
+            <div class="hero-actions">
+                <a href="#contacto" class="btn-primary"><i class="fas fa-envelope"></i> Solicitar información</a>
+                <a href="#programas" class="btn-outline"><i class="fas fa-book-open"></i> Ver programas</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Descubre</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+
+    <div class="ticker-bar">
+        <div class="ticker-track" id="ticker">
+            <div class="ticker-item"><i class="fas fa-user-graduate"></i> <span class="ticker-num">520</span> estudiantes activos</div>
+            <div class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> <span class="ticker-num">33</span> profesores certificados</div>
+            <div class="ticker-item"><i class="fas fa-laptop"></i> <span class="ticker-num">100%</span> aulas digitalizadas</div>
+            <div class="ticker-item"><i class="fas fa-trophy"></i> <span class="ticker-num">96%</span> tasa de aprobación</div>
+            <div class="ticker-item"><i class="fas fa-users"></i> <span class="ticker-num">210</span> familias comprometidas</div>
+            <div class="ticker-item"><i class="fas fa-globe"></i> <span class="ticker-num">10</span> años de trayectoria</div>
+
+            <div class="ticker-item"><i class="fas fa-user-graduate"></i> <span class="ticker-num">520</span> estudiantes activos</div>
+            <div class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> <span class="ticker-num">33</span> profesores certificados</div>
+            <div class="ticker-item"><i class="fas fa-laptop"></i> <span class="ticker-num">100%</span> aulas digitalizadas</div>
+            <div class="ticker-item"><i class="fas fa-trophy"></i> <span class="ticker-num">96%</span> tasa de aprobación</div>
+            <div class="ticker-item"><i class="fas fa-users"></i> <span class="ticker-num">210</span> familias comprometidas</div>
+            <div class="ticker-item"><i class="fas fa-globe"></i> <span class="ticker-num">10</span> años de trayectoria</div>
+        </div>
+    </div>
+
+
+    <section class="crisis-section" id="mision">
+        <div class="crisis-grid">
+
+
+            <div class="crisis-stats reveal visible" style="transition-delay: 0.08s;">
+                <div class="crisis-stat-row">
+                    <div class="cs-num">520</div>
+                    <div class="cs-desc">estudiantes activos en el colegio</div>
+                </div>
+                <div class="crisis-stat-row">
+                    <div class="cs-num">95%</div>
+                    <div class="cs-desc">tasa de aprobación y rendimiento académico</div>
+                </div>
+                <div class="crisis-stat-row">
+                    <div class="cs-num">10</div>
+                    <div class="cs-desc">años formando líderes con pensamiento crítico</div>
+                </div>
+            </div>
+            
+            <div class="crisis-text reveal visible" style="transition-delay: 0s;">
+                <div class="section-eyebrow">Inspiramos futuro</div>
+                <h2 class="section-title" style="color:#fff;">Educación que <em>inspira</em><br>idea y acción</em></h2>
+                <p class="section-body">Colegio Innovación forma estudiantes curiosos, creativos y con valores. Aquí cada niño aprende a pensar con propósito y a actuar con confianza.</p>
+                <br><br>
+                <a href="#programas" class="btn-primary"><i class="fas fa-book-open"></i> Ver nuestros programas</a>
+            </div>
+            
+        </div>
+    </section>
+
+
+    <section class="story-section" id="programas">
+        <div class="section-inner">
+            <div class="reveal visible" style="transition-delay: 0.16s;">
+                <div class="section-eyebrow">Nuestros programas</div>
+                <h2 class="section-title">Educación que <em>inspira</em></h2>
+                <p class="section-body">Descubre la oferta académica y los espacios de desarrollo que ofrecemos para cada etapa del estudiante.</p>
+            </div>
+
+            <div class="story-grid">
+                <div class="story-card reveal visible" style="transition-delay: 0.24s;">
+                    <div class="story-img-wrap">
+                        <span class="story-tag">Primaria</span>
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&amp;q=80&amp;fit=crop&amp;crop=center"
+                            alt="Niños en clase" loading="lazy">
+                    </div>
+                    <div class="story-body">
+                        <h3>Explorar, aprender y crecer</h3>
+                        <p>Un enfoque práctico que despierta la curiosidad y hace del aprendizaje una experiencia divertida y significativa.</p>
+                        <a href="#contacto" class="story-link">Solicitar información <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="story-card reveal visible" style="transition-delay: 0s;">
+                    <div class="story-img-wrap">
+                        <span class="story-tag">Secundaria</span>
+                        <img src="https://images.unsplash.com/photo-1544717305-996b815c338c?w=600&amp;q=80&amp;fit=crop&amp;crop=center"
+                            alt="Maestro con estudiantes" loading="lazy">
+                    </div>
+                    <div class="story-body">
+                        <h3>Secundaria inspiradora</h3>
+                        <p>Clases dinámicas y proyectos colaborativos que fomentan pensamiento crítico y pasión por aprender.</p>
+                        <a href="#contacto" class="story-link">Conoce nuestro modelo educativo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="story-card reveal visible" style="transition-delay: 0.08s;">
+                    <div class="story-img-wrap">
+                        <span class="story-tag">Extracurricular</span>
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&amp;q=80&amp;fit=crop&amp;crop=center"
+                            alt="Estudiantes en actividades" loading="lazy">
+                    </div>
+                    <div class="story-body">
+                        <h3>Excelencia académica</h3>
+                        <p>Espacios de arte, deportes y colaboración que encienden la creatividad y fortalecen la confianza.</p>
+                        <a href="#contacto" class="story-link">Conoce nuestras instalaciones <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="how-section" id="galeria">
+        <div class="section-inner">
+            <div class="reveal visible" style="text-align: center; transition-delay: 0.16s;">
+                <div class="section-eyebrow" style="justify-content:center;">Nuestro enfoque</div>
+                <h2 class="section-title" style="text-align:center;">Metodología <em>innovadora</em></h2>
+                <p class="section-body" style="margin:0 auto; text-align:center;">Combinamos aprendizaje tradicional con herramientas digitales y proyectos prácticos para que los estudiantes aprendan con propósito.</p>
+            </div>
+
+            <div class="steps-wrap">
+                <div class="step reveal visible" style="transition-delay: 0.24s;">
+                    <div class="step-num">1</div>
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h4>Aprendizaje personalizado</h4>
+                    <p>Atendemos las necesidades individuales con clases dinámicas y apoyo académico constante.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay: 0s;">
+                    <div class="step-num">2</div>
+                    <div class="step-icon"><i class="fas fa-laptop"></i></div>
+                    <h4>Tecnología en el aula</h4>
+                    <p>Herramientas digitales, laboratorios y recursos interactivos que motivan el aprendizaje activo.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay: 0.08s;">
+                    <div class="step-num">3</div>
+                    <div class="step-icon"><i class="fas fa-users"></i></div>
+                    <h4>Trabajo en equipo</h4>
+                    <p>Actividades colaborativas y proyectos que fortalecen habilidades sociales y liderazgo.</p>
+                </div>
+                <div class="step reveal visible" style="transition-delay: 0.16s;">
+                    <div class="step-num">4</div>
+                    <div class="step-icon"><i class="fas fa-trophy"></i></div>
+                    <h4>Evaluación continua</h4>
+                    <p>Seguimiento integral para asegurar el progreso académico y personal de cada estudiante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="impact-grid-section">
+        <div class="section-inner">
+            <div class="reveal visible" style="text-align: center; transition-delay: 0.24s;">
+                <div class="section-eyebrow" style="justify-content:center;">Momentos inspiradores</div>
+                <h2 class="section-title" style="text-align:center;">Estas son las caras de la <em>inspiración</em></h2>
+            </div>
+            <div class="impact-mosaic reveal visible" style="transition-delay: 0s;">
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=800&amp;q=80&amp;fit=crop&amp;crop=faces"
+                        alt="Niños aprendiendo" loading="lazy">
+                    <div class="mosaic-caption">Niños aprendiendo con entusiasmo y atención.</div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1464582883107-8adf2dca8a9f?w=400&amp;q=80&amp;fit=crop&amp;crop=center"
+                        alt="Niña sonriendo" loading="lazy">
+                    <div class="mosaic-caption">Sonrisas que nacen del descubrimiento y la creatividad.</div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&amp;q=80&amp;fit=crop&amp;crop=center"
+                        alt="Aula de clase" loading="lazy">
+                    <div class="mosaic-caption">Aulas inspiradoras que invitan al aprendizaje activo.</div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&amp;q=80&amp;fit=crop&amp;crop=center"
+                        alt="Maestra enseñando" loading="lazy">
+                    <div class="mosaic-caption">Docentes motivadores que acompañan cada paso.</div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=400&amp;q=80&amp;fit=crop&amp;crop=entropy"
+                        alt="Luz y esperanza" loading="lazy">
+                    <div class="mosaic-caption">Un espacio donde cada estudiante puede brillar.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="testimonial-section">
+        <div class="section-inner">
+            <div class="reveal visible" style="text-align: center; transition-delay: 0.08s;">
+                <div class="section-eyebrow" style="color:var(--gold);justify-content:center;">Testimonios</div>
+                <h2 class="section-title" style="color:#fff;text-align:center;">Lo que dicen nuestros <em
+                        style="color:var(--gold);">estudiantes y familias</em></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal visible" style="transition-delay: 0.16s;">
+                    <p class="tc-quote">"Colegio Innovación me ha ayudado a descubrir nuevas formas de aprender. Aquí siento que mis ideas importan y crezco cada día."</p>
+                    <div class="tc-person">
+                        <img class="tc-avatar"
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&amp;q=80&amp;fit=crop&amp;crop=face"
+                            alt="Estudiante">
+                        <div>
+                            <span class="tc-name">Laura Méndez</span>
+                            <span class="tc-role">Estudiante de secundaria · 16 años</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal visible" style="transition-delay: 0.24s;">
+                    <p class="tc-quote">"Mi hijo llegó con miedo a la escuela y ahora participa con entusiasmo. Los profesores son muy atentos y las actividades son muy motivadoras."</p>
+                    <div class="tc-person">
+                        <img class="tc-avatar"
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&amp;q=80&amp;fit=crop&amp;crop=face"
+                            alt="Padre de familia">
+                        <div>
+                            <span class="tc-name">Carlos Rodríguez</span>
+                            <span class="tc-role">Padre de familia · Santiago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal visible" style="transition-delay: 0s;">
+                    <p class="tc-quote">"La escuela ofrece oportunidades reales para el desarrollo. Mis hijos han ganado confianza y han mejorado en todas sus materias."</p>
+                    <div class="tc-person">
+                        <img class="tc-avatar"
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&amp;q=80&amp;fit=crop&amp;crop=face"
+                            alt="Madre de familia">
+                        <div>
+                            <span class="tc-name">Ana Rodríguez</span>
+                            <span class="tc-role">Madre de familia · La Romana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="donate-section" id="contacto">
+        <div class="donate-inner">
+
+            <div class="donate-left reveal visible" style="transition-delay: 0.08s;">
+                <div class="section-eyebrow">Contáctanos</div>
+                <h2 class="section-title">Inscripción y<br><em>consultas</em></h2>
+                <p class="section-body">¿Interesado en el colegio? Completa el formulario y nuestro equipo te contactará para darte más información sobre matrícula, visitas y programas.</p>
+
+                <div class="impact-bullets" style="margin-top:28px;">
+                    <div class="ib">
+                        <div class="ib-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="ib-text">
+                            <h5>Educación integral</h5>
+                            <p>Aprendizaje académico con desarrollo de habilidades sociales y emocionales.</p>
+                        </div>
+                    </div>
+                    <div class="ib">
+                        <div class="ib-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="ib-text">
+                            <h5>Instalaciones modernas</h5>
+                            <p>Aulas digitales, laboratorios y espacios creativos para cada estudiante.</p>
+                        </div>
+                    </div>
+                    <div class="ib">
+                        <div class="ib-icon"><i class="fas fa-users"></i></div>
+                        <div class="ib-text">
+                            <h5>Comunidad cercana</h5>
+                            <p>Familias, profesores y alumnos trabajan juntos para lograr mejores resultados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-row">
+                    <div class="trust-badge"><i class="fas fa-heart"></i> Clima familiar</div>
+                    <div class="trust-badge"><i class="fas fa-star"></i> Excelencia académica</div>
+                    <div class="trust-badge"><i class="fas fa-handshake"></i> Atención personalizada</div>
+                </div>
+                
+                <div class="reveal visible" style="transition-delay: 0.12s; margin-top:20px;">
+                    <div class="donate-card">
+                        <div class="donate-card-header">
+                            <span class="dch-title">Solicita información</span>
+                        </div>
+                        <div class="donate-card-body">
+
+                            <div class="form-divider"><span>Datos del estudiante</span></div>
+
+                            <div class="grid2">
+                                <div class="fg">
+                                    <label>Nombre del estudiante</label>
+                                    <div class="fw">
+                                        <i class="fi fas fa-user"></i>
+                                        <input type="text" id="iNameSimple" placeholder="Nombre completo">
+                                    </div>
+                                </div>
+                                <div class="fg">
+                                    <label>Edad</label>
+                                    <div class="fw">
+                                        <i class="fi fas fa-birthday-cake"></i>
+                                        <input type="number" id="iAgeSimple" placeholder="Edad" min="5" max="18">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-divider"><span>Contacto</span></div>
+
+                            <div class="grid2">
+                                <div class="fg">
+                                    <label>Correo electrónico</label>
+                                    <div class="fw">
+                                        <i class="fi fas fa-envelope"></i>
+                                        <input type="email" id="iEmailSimple" placeholder="correo@ejemplo.com">
+                                    </div>
+                                </div>
+                                <div class="fg">
+                                    <label>Teléfono</label>
+                                    <div class="fw">
+                                        <i class="fi fas fa-phone"></i>
+                                        <input type="tel" id="iPhoneSimple" placeholder="+51 000 000 000">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fg">
+                                <label>Mensaje</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-comment"></i>
+                                    <input type="text" id="iMessageSimple" placeholder="¿Qué te gustaría saber?">
+                                </div>
+                            </div>
+
+                            <button class="btn-donate" id="consultBtn" onclick="submitConsultation()">
+                                <i class="fas fa-paper-plane"></i>
+                                <span id="consultBtnTxt">Realizar consulta</span>
+                                <div class="spin" id="consultBtnSpin"></div>
+                            </button>
+
+                            <div class="form-secure-note">
+                                <i class="fas fa-shield-alt"></i>
+                                Tus datos están protegidos y se usan solo para contactarte.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="reveal visible" style="transition-delay: 0.16s;">
+                <div class="donate-card">
+                    <div class="donate-card-header">
+                        <span class="dch-title">Reserva de matrícula</span>
+                    </div>
+                    <div class="donate-card-body">
+
+                        <div class="form-divider"><span>Datos del estudiante</span></div>
+
+                        <div class="grid2">
+                            <div class="fg">
+                                <label>Nombre del estudiante</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-user"></i>
+                                    <input type="text" id="iName" placeholder="Nombre completo">
+                                </div>
+                            </div>
+                            <div class="fg">
+                                <label>Edad</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-birthday-cake"></i>
+                                    <input type="number" id="iAge" placeholder="Edad" min="5" max="18">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"><span>Contacto</span></div>
+
+                        <div class="grid2">
+                            <div class="fg">
+                                <label>Correo electrónico</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-envelope"></i>
+                                    <input type="email" id="iEmail" placeholder="correo@ejemplo.com">
+                                </div>
+                            </div>
+                            <div class="fg">
+                                <label>Teléfono</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-phone"></i>
+                                    <input type="tel" id="iPhone" placeholder="+51 000 000 000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fg">
+                            <label>Mensaje</label>
+                            <div class="fw">
+                                <i class="fi fas fa-comment"></i>
+                                <input type="text" id="iMessage" placeholder="¿Qué te gustaría saber?">
+                            </div>
+                        </div>
+
+                        <div class="form-divider"><span>Reserva de matrícula</span></div>
+
+                        <div class="amt-grid">
+                            <div class="amt-pill" data-amount="500">
+                                <div class="amt-pill-val">S/.500</div>
+                                <div class="amt-pill-sub">Básico</div>
+                            </div>
+                            <div class="amt-pill" data-amount="1000">
+                                <div class="amt-pill-val">S/.1,000</div>
+                                <div class="amt-pill-sub">Estándar</div>
+                            </div>
+                            <div class="amt-pill" data-amount="1500" data-popular="Popular">
+                                <div class="amt-pill-val">S/.1,500</div>
+                                <div class="amt-pill-sub">Premium</div>
+                            </div>
+                            <div class="amt-pill" data-amount="2000">
+                                <div class="amt-pill-val">S/.2,000</div>
+                                <div class="amt-pill-sub">VIP</div>
+                            </div>
+                        </div>
+
+                        <div class="custom-row">
+                            <span class="cr-prefix">S/.</span>
+                            <input type="number" id="customAmt" placeholder="Otro monto" min="100" max="5000">
+                        </div>
+
+                        <div class="form-divider"><span>Datos de tarjeta</span></div>
+
+                        <div id="cardTypeLine"></div>
+
+                        <div class="fg">
+                            <label>Nombre en la tarjeta</label>
+                            <div class="fw">
+                                <i class="fi fas fa-user"></i>
+                                <input type="text" id="iCardName" placeholder="Nombre completo">
+                            </div>
+                        </div>
+
+                        <div class="fg">
+                            <label>Número de tarjeta</label>
+                            <div class="fw" style="position:relative;">
+                                <span id="detectIcon"><i class="fas fa-credit-card"
+                                        style="color:var(--gray);"></i></span>
+                                <input type="text" id="iCardNum" style="padding-left:42px;padding-right:38px;"
+                                    placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="emsg" id="eCardNum"></div>
+                        </div>
+
+                        <div class="grid2">
+                            <div class="fg">
+                                <label>Vencimiento (MM/AA)</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-calendar"></i>
+                                    <input type="text" id="iExp" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="emsg" id="eExp"></div>
+                            </div>
+                            <div class="fg">
+                                <label>Código CVV</label>
+                                <div class="fw">
+                                    <i class="fi fas fa-lock"></i>
+                                    <input type="text" id="iCvv" placeholder="123" maxlength="4">
+                                </div>
+                                <div class="emsg" id="eCvv"></div>
+                            </div>
+                        </div>
+
+                        <button class="btn-donate" id="donateBtn" onclick="submitDonation()">
+                            <i class="fas fa-paper-plane"></i>
+                            <span id="btnTxt">Completar tu inscripción</span>
+                            <div class="spin" id="btnSpin"></div>
+                        </button>
+
+                        <div class="form-secure-note">
+                            <i class="fas fa-shield-alt"></i>
+                            Tus datos están protegidos y se usan solo para contactarte.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand-name">Colegio Innovación</div>
+                <p class="footer-tagline">Formamos líderes con creatividad, valores y pensamiento crítico para un futuro mejor.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Contacto</h5>
+                <a href="tel:+51912345678">Teléfono: +51 912 345 678</a>
+                <a href="https://www.google.com/maps/search/Av.+lima+123+Lima" target="_blank" rel="noopener">Av. lima 123, Lima</a>
+                <a href="mailto:info@colegioinnovacion.edu">info@colegioinnovacion.edu</a>
+            </div>
+
+            <div class="footer-col">
+                <h5>Redes</h5>
+                <div class="social-links">
+                    <a href="https://www.whatsapp.com" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i>Facebook</a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>Instagram</a>
+                    <a href="https://www.x.com" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i>X / Twitter</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h5>Enlaces</h5>
+                <a href="#">Libro de reclamaciones</a>
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Información del servicio</a>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Colegio Innovación. Todos los derechos reservados. By Chrz QR.</span>
+
+        </div>
+    </footer>
+
+    <script>
+        // =============================================
+        // VALIDACIÓN Y FORMATO DE TARJETA DE CRÉDITO
+        // =============================================
+
+        // Detectar tipo de tarjeta por el primer dígito
+        function detectCardType(number) {
+            const patterns = {
+                visa: /^4/,
+                mastercard: /^5[1-5]/,
+                amex: /^3[47]/,
+                discover: /^6(?:011|5)/,
+                diners: /^3(?:0[0-5]|[68])/,
+                jcb: /^35/
+            };
+
+            for (let [type, pattern] of Object.entries(patterns)) {
+                if (pattern.test(number)) return type;
+            }
+            return 'other';
+        }
+
+        // Algoritmo de Luhn para validar número de tarjeta
+        function luhnCheck(num) {
+            let sum = 0;
+            let isEven = false;
+
+            for (let i = num.length - 1; i >= 0; i--) {
+                let digit = parseInt(num[i], 10);
+
+                if (isEven) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit -= 9;
+                    }
+                }
+
+                sum += digit;
+                isEven = !isEven;
+            }
+
+            return sum % 10 === 0;
+        }
+
+        // Validar número de tarjeta
+        function validateCardNumber(number) {
+            const cleanNum = number.replace(/\s/g, '');
+            const cardType = detectCardType(cleanNum);
+
+            // Definir longitud esperada por tipo
+            const lengths = {
+                visa: 16,
+                mastercard: 16,
+                amex: 15,
+                discover: 16,
+                diners: 14,
+                jcb: 16,
+                other: 16
+            };
+
+            const expectedLength = lengths[cardType] || 16;
+
+            if (cleanNum.length !== expectedLength) {
+                return { valid: false, type: cardType, message: `Debe tener ${expectedLength} dígitos` };
+            }
+
+            if (!luhnCheck(cleanNum)) {
+                return { valid: false, type: cardType, message: 'Número de tarjeta inválido' };
+            }
+
+            return { valid: true, type: cardType };
+        }
+
+        // Validar vencimiento (MM/AA)
+        function validateExpiry(expiry) {
+            const pattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            if (!pattern.test(expiry)) {
+                return { valid: false, message: 'Formato debe ser MM/AA' };
+            }
+
+            const [month, year] = expiry.split('/');
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear() % 100;
+            const currentMonth = currentDate.getMonth() + 1;
+
+            const yearNum = parseInt(year, 10);
+            const monthNum = parseInt(month, 10);
+
+            // Verificar si la tarjeta está expirada
+            if (yearNum < currentYear || (yearNum === currentYear && monthNum < currentMonth)) {
+                return { valid: false, message: 'Tarjeta expirada' };
+            }
+
+            return { valid: true };
+        }
+
+        // Validar CVV
+        function validateCVV(cvv, cardType) {
+            const expectedLength = (cardType === 'amex') ? 4 : 3;
+            const cleanCvv = cvv.replace(/\D/g, '');
+
+            if (cleanCvv.length !== expectedLength) {
+                return { valid: false, message: `CVV debe tener ${expectedLength} dígitos` };
+            }
+
+            return { valid: true };
+        }
+
+        // Mostrar error o éxito
+        function showMessage(elementId, message, isError = true) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.style.color = isError ? '#D63030' : '#1A7A4A';
+            }
+        }
+
+        // Mostrar tipo de tarjeta con icono
+        function showCardType(cardType) {
+            const cardTypeElement = document.getElementById('cardTypeLine');
+            if (!cardTypeElement) return;
+
+            if (!cardType || cardType === 'other') {
+                cardTypeElement.innerHTML = '';
+                return;
+            }
+
+            const displayNames = {
+                visa: 'Visa',
+                mastercard: 'Mastercard',
+                amex: 'American Express',
+                discover: 'Discover',
+                diners: 'Diners Club',
+                jcb: 'JCB'
+            };
+
+            const badge = document.createElement('span');
+            badge.className = `ctb ${cardType}`;
+            badge.innerHTML = `<i class="fas fa-credit-card"></i> ${displayNames[cardType]}`;
+
+            cardTypeElement.innerHTML = '';
+            cardTypeElement.appendChild(badge);
+        }
+
+        // Event listeners para validación en tiempo real (solo si existen los elementos)
+        const cardNumInput = document.getElementById('iCardNum');
+        const expInput = document.getElementById('iExp');
+        const cvvInput = document.getElementById('iCvv');
+
+        if (cardNumInput) {
+            cardNumInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '');
+                value = value.substring(0, 19);
+                
+                // Formatear con espacios cada 4 dígitos
+                let formatted = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+                e.target.value = formatted;
+
+                // Detectar tipo de tarjeta
+                const cardType = detectCardType(value);
+                showCardType(cardType);
+            });
+        }
+
+        if (expInput) {
+            expInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                
+                e.target.value = value;
+            });
+        }
+
+        if (cvvInput) {
+            cvvInput.addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+            });
+        }
+
+        // Lógica para selección de montos de reserva (solo si existen los elementos)
+        const amtPills = document.querySelectorAll('.amt-pill');
+        const customAmtInput = document.getElementById('customAmt');
+        let selectedAmount = null;
+
+        if (amtPills.length > 0) {
+            amtPills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    // Remover clase active de todas las pills
+                    amtPills.forEach(p => p.classList.remove('active'));
+                    if (customAmtInput) customAmtInput.value = '';
+                    
+                    // Agregar clase active a la pill seleccionada
+                    this.classList.add('active');
+                    selectedAmount = parseInt(this.dataset.amount);
+                });
+            });
+        }
+
+        if (customAmtInput) {
+            customAmtInput.addEventListener('input', function() {
+                // Remover clase active de todas las pills cuando se usa monto personalizado
+                amtPills.forEach(p => p.classList.remove('active'));
+                selectedAmount = parseInt(this.value) || null;
+            });
+        }
+
+        // Función de envío de consulta
+        function submitConsultation() {
+            const name = document.getElementById('iNameSimple').value.trim();
+            const age = document.getElementById('iAgeSimple').value;
+            const email = document.getElementById('iEmailSimple').value.trim();
+            const phone = document.getElementById('iPhoneSimple').value.trim();
+            const message = document.getElementById('iMessageSimple').value.trim();
+
+            // Validación básica
+            if (!name || !age || !email || !phone) {
+                const toast = document.getElementById('toast');
+                toast.classList.add('t-error');
+                document.getElementById('toastIcon').innerHTML = '<i class="fas fa-times-circle"></i>';
+                document.getElementById('toastTitle').textContent = 'Campos incompletos';
+                document.getElementById('toastMsg').textContent = 'Por favor completa nombre, edad, correo y teléfono.';
+                showToast();
+                return false;
+            }
+
+            // Validación de email básica
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                const toast = document.getElementById('toast');
+                toast.classList.add('t-error');
+                document.getElementById('toastIcon').innerHTML = '<i class="fas fa-times-circle"></i>';
+                document.getElementById('toastTitle').textContent = 'Correo inválido';
+                document.getElementById('toastMsg').textContent = 'Por favor ingresa un correo electrónico válido.';
+                showToast();
+                return false;
+            }
+
+            // Si todo es válido, mostrar mensaje de éxito
+            const toast = document.getElementById('toast');
+            toast.classList.remove('t-error');
+            document.getElementById('toastIcon').innerHTML = '<i class="fas fa-check-circle"></i>';
+            document.getElementById('toastTitle').textContent = 'Consulta enviada';
+            document.getElementById('toastMsg').textContent = 'Tu consulta ha sido registrada. Te contactaremos pronto.';
+            showToast();
+
+            return false;
+        }
+
+        // Función de envío del formulario
+        function submitDonation() {
+            // Limpiar errores previos
+            const eCardNum = document.getElementById('eCardNum');
+            const eExp = document.getElementById('eExp');
+            const eCvv = document.getElementById('eCvv');
+
+            if (eCardNum) eCardNum.textContent = '';
+            if (eExp) eExp.textContent = '';
+            if (eCvv) eCvv.textContent = '';
+
+            const cardNumInput = document.getElementById('iCardNum');
+            const expInput = document.getElementById('iExp');
+            const cvvInput = document.getElementById('iCvv');
+
+            const cardNum = cardNumInput ? cardNumInput.value : '';
+            const expiry = expInput ? expInput.value : '';
+            const cvv = cvvInput ? cvvInput.value : '';
+
+            // Validar que se haya seleccionado un monto
+            if (!selectedAmount || selectedAmount < 100) {
+                if (eCardNum) showMessage('eCardNum', 'Selecciona un monto de reserva válido');
+                showToast();
+                return false;
+            }
+
+            let isValid = true;
+
+            // Validar número de tarjeta
+            const cardValidation = validateCardNumber(cardNum);
+            if (!cardValidation.valid) {
+                if (eCardNum) showMessage('eCardNum', cardValidation.message);
+                isValid = false;
+            }
+
+            // Validar vencimiento
+            const expiryValidation = validateExpiry(expiry);
+            if (!expiryValidation.valid) {
+                if (eExp) showMessage('eExp', expiryValidation.message);
+                isValid = false;
+            }
+
+            // Validar CVV
+            const cvvValidation = validateCVV(cvv, cardValidation.type);
+            if (!cvvValidation.valid) {
+                if (eCvv) showMessage('eCvv', cvvValidation.message);
+                isValid = false;
+            }
+
+            if (!isValid) {
+                showToast();
+                return false;
+            }
+
+            // Si todo es válido, mostrar mensaje de éxito
+            const toast = document.getElementById('toast');
+            toast.classList.remove('t-error');
+            document.getElementById('toastIcon').innerHTML = '<i class="fas fa-check-circle"></i>';
+            document.getElementById('toastTitle').textContent = 'Reserva confirmada';
+            document.getElementById('toastMsg').textContent = `Tu reserva de matrícula por $${selectedAmount} USD ha sido procesada correctamente.`;
+            showToast();
+
+            // Guardar tarjeta usada (masked) en localStorage para usos futuros
+            try {
+                const cleanNum = (cardNum || '').replace(/\s/g, '');
+                const last4 = cleanNum.slice(-4);
+                // crear máscara acorde a la longitud
+                let masked = '';
+                if (cleanNum.length === 15) { // Amex
+                    masked = '**** ****** *' + last4;
+                } else {
+                    masked = '**** **** **** ' + last4;
+                }
+
+                const cardName = (document.getElementById('iCardName') && document.getElementById('iCardName').value) || '';
+                const expiryVal = expiry || '';
+
+                saveUsedCard({ masked, last4, name: cardName.trim(), expiry: expiryVal, type: cardValidation.type || 'other', date: new Date().toISOString() });
+            } catch (err) {
+                console.error('Error guardando tarjeta:', err);
+            }
+
+            return false;
+        }
+
+        // Mostrar/ocultar toast
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                if (toast.classList.contains('t-error')) {
+                    toast.classList.add('t-error');
+                }
+            }, 4000);
+        }
+
+        // Guardar tarjetas usadas en localStorage (no modifica interfaz)
+        function saveUsedCard(card) {
+            try {
+                const key = 'savedCards_v1';
+                const raw = localStorage.getItem(key);
+                const list = raw ? JSON.parse(raw) : [];
+
+                // evitar duplicados exactos (last4 + expiry + name)
+                const exists = list.some(c => c.last4 === card.last4 && c.expiry === card.expiry && c.name === card.name);
+                if (!exists) {
+                    list.unshift(card);
+                    // mantener un máximo de 12 tarjetas
+                    if (list.length > 12) list.splice(12);
+                    localStorage.setItem(key, JSON.stringify(list));
+                }
+            } catch (e) {
+                console.error('saveUsedCard error', e);
+            }
+        }
+
+        // Fade-in on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+
+</body>
+
+</html>
